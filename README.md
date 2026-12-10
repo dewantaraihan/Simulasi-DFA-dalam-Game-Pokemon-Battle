@@ -48,7 +48,5 @@ Simulasi interaktif **Finite State Automata (DFA)** bertema pertarungan Pokemon 
 
 ---
 
-## Cara Menjalankan
-
-1. Pastikan folder `assets/images/` dan `assets/audio/` berada satu direktori dengan `index.html`.
-2. Buka [index.html](index.html) langsung di browser, atau jalankan melalui local server (misalnya ekstensi **Live Server** di VS Code).
+## Link Akses
+https://simulasi-dfa-dalam-game-pokemon-battle.vercel.app/
