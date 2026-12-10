@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>FSA Battle – Simulasi Pertarungan Pokemon</title>
+<meta name="claude:search" content="Simulasi interaktif Finite State Automata (DFA) berupa pertarungan Pokemon klasik bergaya GBA. Pemain memilih Fight, Bag, Pokemon, atau Run melawan Bigsan, dengan indikator state, tabel transisi, dan log δ(state, input). Mirip game Pokemon jadul berwarna.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <h1>Simulasi FSA: Pokemon Battle</h1>
+    <audio id="bgm" loop preload="auto" src="assets/audio/Backsound.mp3"></audio>
+    <div class="topbar-actions">
+      <button id="mute" type="button" aria-pressed="true">🔊 Musik: ON</button>
+      <button id="restart" type="button">RESTART</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="col-left">
+      <details class="panel guide" aria-label="Panduan Cara Bermain">
+        <summary>Panduan Cara Bermain</summary>
+        <div class="guide-body">
+          <div class="guide-block">
+            <h3>Aksi Pemain (<code>PLAYER_TURN</code>)</h3>
+            <ul>
+              <li><span class="gtag fight">FIGHT</span> Serang Bigsan dengan jurus aktif.</li>
+              <li><span class="gtag item">ITEM</span> Gunakan <b>Potion</b> (+30 HP) atau <b>Poke Ball</b> untuk menangkap Bigsan.</li>
+              <li><span class="gtag switch">SWITCH</span> Ganti Pokemon aktif dengan cadangan.</li>
+              <li><span class="gtag run">RUN</span> Coba kabur dari pertarungan (peluang 50%).</li>
+            </ul>
+          </div>
+          <div class="guide-block">
+            <h3>Alur Pergantian Giliran</h3>
+            <p>Setiap aksi memicu <code>RESOLVE_ACTION</code>. Jika pertarungan belum selesai, berlanjut ke <code>ENEMY_TURN</code> (Bigsan menyerang), lalu kembali ke <code>PLAYER_TURN</code>.</p>
+          </div>
+          <div class="guide-block">
+            <h3>Kondisi Akhir &amp; Ulangi</h3>
+            <ul>
+              <li><span class="gtag win">VICTORY</span> Bigsan pingsan atau tertangkap.</li>
+              <li><span class="gtag lose">DEFEAT</span> Semua Pokemon tim pingsan.</li>
+              <li><span class="gtag esc">ESCAPED</span> Berhasil kabur dengan aman.</li>
+            </ul>
+            <p class="guide-note">Tekan tombol <b>Restart (RESTART)</b> di kanan atas saat final state aktif untuk mengulang dari awal.</p>
+          </div>
+        </div>
+      </details>
+
+      <section class="panel party-panel">
+        <h2>Tim Pemain &amp; Tas</h2>
+        <div id="party"></div>
+        <div id="bag"></div>
+      </section>
+    </aside>
+
+    <main class="col-center">
+      <div id="states" aria-label="Indikator state FSA"></div>
+      <div class="field">
+        <img class="spr e" id="se" alt="Bigsan"><img class="spr p" id="sp" alt="">
+        <div class="info e"><div class="nm"><span id="en">Bigsan</span><span>Lv5</span></div><div class="hpw">HP<div class="bar"><i id="eb"></i></div></div><div class="nums" id="et"></div></div>
+        <div class="info p"><div class="nm"><span id="pn"></span><span>Lv5</span></div><div class="hpw">HP<div class="bar"><i id="pb"></i></div></div><div class="nums" id="pt"></div></div>
+      </div>
+      <div class="ui"><div id="msg" aria-live="polite"></div><div id="menu"></div></div>
+    </main>
+
+    <aside class="col-right">
+      <details class="panel tt-panel">
+        <summary>Tabel Transisi</summary>
+        <div id="tt"></div>
+      </details>
+      <section class="panel log-panel">
+        <h2>Log transisi &amp; pertarungan</h2>
+        <div id="log"></div>
+      </section>
+    </aside>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
