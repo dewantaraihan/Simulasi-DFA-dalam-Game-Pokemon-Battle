@@ -98,9 +98,22 @@ const TT_ROWS=[
  ['ESCAPED','ESCAPED (final)','RESTART','PLAYER_TURN','Tombol Restart ditekan setelah kabur (reset ke kondisi awal)']
 ];
 $('tt').innerHTML='<table><tr><th>State (Q)</th><th>Simbol Input</th><th>State Tujuan</th><th>Kondisi / Pemicu di Game</th></tr>'+TT_ROWS.map(([st,q,inp,nx,desc])=>`<tr data-state="${st}"><td>${q}</td><td>${inp}</td><td>${nx}</td><td>${desc}</td></tr>`).join('')+`</table><p style="font-size:11px">Σ = ${SIGMA.join(', ')}</p>`;
-const bgm=$('bgm');bgm.volume=.4;let musicOn=true,started=false;
+const bgm=$('bgm'),bgmSelect=$('bgm-select');bgm.volume=.4;let musicOn=true,started=false;
 function syncMute(){$('mute').textContent=musicOn?'🔊 Musik: ON':'🔇 Musik: OFF';$('mute').setAttribute('aria-pressed',musicOn)}
 function startMusic(){if(started||!musicOn)return;bgm.play().then(()=>{started=true}).catch(()=>{})}
+if(bgmSelect){
+ bgmSelect.addEventListener('change',()=>{
+  bgm.pause();
+  bgm.currentTime=0;
+  bgm.src=encodeURI(bgmSelect.value);
+  bgm.load();
+  if(musicOn){
+   const tryPlay=()=>bgm.play().then(()=>{started=true}).catch(()=>{});
+   bgm.addEventListener('canplay',tryPlay,{once:true});
+   tryPlay();
+  }
+ });
+}
 ['pointerdown','keydown'].forEach(e=>document.addEventListener(e,startMusic));
 $('mute').onclick=()=>{musicOn=!musicOn;if(musicOn){bgm.play().then(()=>{started=true}).catch(()=>{})}else bgm.pause();syncMute()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(musicOn&&started)bgm.play().catch(()=>{})});
