@@ -97,7 +97,7 @@ const TT_ROWS=[
  ['DEFEAT','DEFEAT (final)','RESTART','PLAYER_TURN','Tombol Restart ditekan setelah kalah (reset ke kondisi awal)'],
  ['ESCAPED','ESCAPED (final)','RESTART','PLAYER_TURN','Tombol Restart ditekan setelah kabur (reset ke kondisi awal)']
 ];
-$('tt').innerHTML='<table><tr><th>State (Q)</th><th>Simbol Input / Event</th><th>State Tujuan δ(q,σ)</th><th>Kondisi / Pemicu di Game</th></tr>'+TT_ROWS.map(([st,q,inp,nx,desc])=>`<tr data-state="${st}"><td>${q}</td><td>${inp}</td><td>${nx}</td><td>${desc}</td></tr>`).join('')+`</table><p style="font-size:11px">Σ = ${SIGMA.join(', ')}</p>`;
+$('tt').innerHTML='<table><tr><th>State (Q)</th><th>Simbol Input</th><th>State Tujuan</th><th>Kondisi / Pemicu di Game</th></tr>'+TT_ROWS.map(([st,q,inp,nx,desc])=>`<tr data-state="${st}"><td>${q}</td><td>${inp}</td><td>${nx}</td><td>${desc}</td></tr>`).join('')+`</table><p style="font-size:11px">Σ = ${SIGMA.join(', ')}</p>`;
 const bgm=$('bgm');bgm.volume=.4;let musicOn=true,started=false;
 function syncMute(){$('mute').textContent=musicOn?'🔊 Musik: ON':'🔇 Musik: OFF';$('mute').setAttribute('aria-pressed',musicOn)}
 function startMusic(){if(started||!musicOn)return;bgm.play().then(()=>{started=true}).catch(()=>{})}
