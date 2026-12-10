@@ -35,18 +35,5 @@ Simulasi interaktif **Finite State Automata (DFA)** bertema pertarungan Pokemon 
 
 ---
 
-## Fitur Utama
-
-- **Tata Letak 3 Kolom Responsif:**
-  - **Kolom Kiri:** Dropdown **Panduan Cara Bermain** dan panel **Tim Pemain & Tas** (`Murad`, `Baim`, `Potion`, `Poke Ball`).
-  - **Kolom Tengah:** Indikator state FSA, arena pertarungan, dialog & menu aksi (`Fight`, `Bag`, `Pokemon`, `Run`).
-  - **Kolom Kanan:** Dropdown **Tabel Transisi** (dengan highlight state aktif) dan **Log transisi & pertarungan** $\delta(\text{state}, \text{input})$.
-- **Kontrol Audio & Game:**
-  - Pemilih backsound di topbar untuk berganti lagu dari folder `assets/audio/`.
-  - Tombol mute/unmute (`🔊 Musik: ON` / `🔇 Musik: OFF`).
-  - Tombol `RESTART` (aktif saat mencapai salah satu state akhir).
-
----
-
 ## Link Akses
 https://simulasi-dfa-dalam-game-pokemon-battle.vercel.app/
