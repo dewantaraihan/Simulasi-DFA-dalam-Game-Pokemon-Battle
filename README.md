@@ -17,7 +17,7 @@ Simulasi interaktif **Finite State Automata (DFA)** bertema pertarungan Pokemon 
 
 ### Tabel Transisi $\delta(q, \sigma)$
 
-| State ($Q$) | Simbol Input / Event | State Tujuan $\delta(q, \sigma)$ | Kondisi / Pemicu di Game |
+| State ($Q$) | Simbol Input | State Tujuan $\delta(q, \sigma)$ | Kondisi / Pemicu di Game |
 | :--- | :--- | :--- | :--- |
 | `PLAYER_TURN` ($q_0$) | `FIGHT` | `RESOLVE_ACTION` | Pemain memilih menyerang musuh |
 | `PLAYER_TURN` ($q_0$) | `ITEM` | `RESOLVE_ACTION` | Pemain memakai Potion atau Poke Ball |
