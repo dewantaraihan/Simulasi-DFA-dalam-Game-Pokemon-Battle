@@ -4,29 +4,6 @@ Simulasi interaktif **Finite State Automata (DFA)** bertema pertarungan Pokemon 
 
 ---
 
-## Struktur Proyek
-
-```text
-Pokemon Battle/
-├── index.html                  # Struktur markup UI (tata letak 3 kolom)
-├── style.css                   # Styling retro/GBA & layout responsif
-├── script.js                   # Logika FSA, alur pertarungan, UI, & kontrol audio
-├── FSA_Battle_Pokemon_GBA.html # Versi awal single-file (arsip)
-└── assets/
-    ├── audio/
-    │   ├── Backsound.mp3          # Backsound default
-    │   ├── Ambatukam.mp3
-    │   ├── Goyang Nasi Padang.mp3
-    │   └── Stecu Stecu.mp3
-    └── images/
-        ├── Background.jpeg        # Latar arena pertarungan
-        ├── Murad.png              # Pokemon pemain (aktif awal)
-        ├── Baim.png               # Pokemon cadangan pemain
-        └── Bigsan.png             # Pokemon lawan
-```
-
----
-
 ## Definisi Finite State Automata (DFA)
 
 - **Himpunan State ($Q$):**
